@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Clean geometric Fixora "F" monogram with diagonal precision notch -->
+    <path
+        android:fillColor="#FF2563EB"
+        android:pathData="M14,9h22a2,2 0 0,1 2,2v3.5a2,2 0 0,1 -2,2H22.5v5.5H33a2,2 0 0,1 2,2v3.5a2,2 0 0,1 -2,2H22.5V37a2,2 0 0,1 -2,2h-4.5a2,2 0 0,1 -2,-2V11a2,2 0 0,1 2,-2z" />
+    <!-- Precision accent dot (signals repair/verified check) -->
+    <path
+        android:fillColor="#FF3B82F6"
+        android:pathData="M34.5,35.5m-3.5,0a3.5,3.5 0 1,1 7,0a3.5,3.5 0 1,1 -7,0" />
+</vector>

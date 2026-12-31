@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Fixora</string>
+    <string name="logo_cd">Fixora logo</string>
+    <string name="splash_tagline">Fast, reliable home services</string>
+    <string name="splash_version">v1.0</string>
     <string name="greeting_label">Welcome back</string>
     <string name="location_label">Your Home · Verified Local Pros</string>
     <string name="search_hint">Search plumbing, electrical, AC…</string>

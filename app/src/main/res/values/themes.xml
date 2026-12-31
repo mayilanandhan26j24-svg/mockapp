@@ -17,4 +17,8 @@
     </style>
 
     <style name="Theme.Fixore" parent="Base.Theme.Fixore" />
+
+    <style name="Theme.Fixora.Splash" parent="Base.Theme.Fixore">
+        <item name="android:windowBackground">@drawable/bg_splash_gradient</item>
+    </style>
 </resources>

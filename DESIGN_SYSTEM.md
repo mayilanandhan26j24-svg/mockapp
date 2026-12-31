@@ -17,21 +17,28 @@ Clean, modern, professional **blue, white, and light grey** Material 3 design sy
 | `text_secondary` | `#6B7280` | `#94A3B8` | Supporting labels & descriptions |
 | `text_hint` | `#9CA3AF` | `#64748B` | Search placeholder & subtle hints |
 
-All 6 service category icon circles share the unified soft-blue background (`#EFF6FF`) with primary blue icons (`#2563EB`) for a cohesive, calm, professional look.
+## 2. Brand Logo, App Icons & Splash Screen
 
-## 2. Spacing & Corner Radii (`res/values/dimens.xml`)
+- **Brand Mark:** Geometric Fixora **F** monogram with precision verification dot
+  - `res/drawable/ic_fixora_logo.xml` (primary blue mark on light surfaces)
+  - `res/drawable/ic_fixora_logo_white.xml` (white mark on blue surfaces)
+  - `res/drawable/bg_logo_badge.xml` (white rounded square badge, `28dp` radius)
+- **Adaptive App Icon (API 26+):** `mipmap-anydpi-v26/ic_launcher.xml` & `ic_launcher_round.xml` using:
+  - `ic_launcher_background.xml` (diagonal blue gradient `#1D4ED8` → `#3B82F6` with sheen)
+  - `ic_launcher_foreground.xml` (white monogram centered inside 66dp safe zone)
+  - `ic_launcher_monochrome.xml` (Android 13+ themed icon layer)
+- **Legacy App Icons (API 24–25):** Matching PNGs in `mipmap-mdpi` through `mipmap-xxxhdpi` (square rounded & circular variants)
+- **Splash Screen:** `SplashActivity` (`Theme.Fixora.Splash`, `activity_splash.xml`, `bg_splash_gradient.xml`) with smooth fade/scale-in monogram animation transitioning to `MainActivity` after `1200ms`.
+
+## 3. Spacing, Corner Radii & Typography
 
 - **4dp spacing grid:** `space_xs` (`4dp`) → `space_3xl` (`32dp`)
-- **Rounded cards:** `radius_xl` (`20dp`) for service/featured cards, `radius_hero` (`24dp`) for the hero banner, `radius_pill` (`999dp`) for buttons, badges, and search bar
-- **Touch targets:** minimum `48dp`
+- **Rounded cards:** `radius_xl` (`20dp`), hero banner `radius_hero` (`24dp`), pill controls `radius_pill` (`999dp`)
+- **Text styles (`styles.xml`):** `Fixore.Text.Display`, `Headline`, `Title`, `Subtitle`, `Body`, `Caption`, `Badge`
+- **Button styles (`styles.xml`):** `Fixore.Button.Primary`, `Hero`, `HeroOutlined`, `Outlined`
 
-## 3. Typography & Components (`res/values/styles.xml`)
+## 4. Complete Vector Icon Set (`res/drawable/`, 24dp grid)
 
-- **Text styles:** `Fixore.Text.Display` (`28sp`), `Headline` (`22sp`), `Title` (`18sp`), `Subtitle` (`16sp`), `Body` (`14sp`), `Caption` (`12sp`), `Badge` (`11sp` uppercase)
-- **Cards:** `Fixore.Card` (rounded `20dp`, `1dp` light grey border, soft blue ripple)
-- **Buttons:** `Fixore.Button.Primary` (pill primary blue), `Fixore.Button.Hero` (pill white w/ arrow icon), `Fixore.Button.HeroOutlined` (translucent white border pill), `Fixore.Button.Outlined`
-
-## 4. Icons & Drawables (`res/drawable/`)
-
-- **Shapes:** `bg_hero_gradient`, `bg_icon_circle`, `bg_pill_badge`, `bg_search_field`
-- **Simple vector icons:** `ic_wrench`, `ic_search`, `ic_bell`, `ic_bolt`, `ic_water_drop`, `ic_ac_unit`, `ic_cleaning`, `ic_paint`, `ic_star`, `ic_arrow_forward`, `ic_home`, `ic_calendar`, `ic_person`
+- **Navigation & Actions:** `ic_home`, `ic_wrench`, `ic_calendar`, `ic_person`, `ic_search`, `ic_bell`, `ic_arrow_forward`, `ic_arrow_back`, `ic_chevron_right`, `ic_add`, `ic_filter`, `ic_edit`, `ic_settings`, `ic_logout`
+- **Service Categories:** `ic_bolt`, `ic_water_drop`, `ic_ac_unit`, `ic_cleaning`, `ic_paint`, `ic_star`
+- **Forms, Status & Support:** `ic_email`, `ic_lock`, `ic_phone`, `ic_location`, `ic_clock`, `ic_check_circle`, `ic_cancel`, `ic_info`, `ic_support`, `ic_shield`, `ic_credit_card`
