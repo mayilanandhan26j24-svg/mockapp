@@ -44,11 +44,46 @@
     <string name="notifications_cd">Notifications</string>
 
     <!-- Hero Banner -->
-    <string name="hero_badge">Trusted Home Services</string>
-    <string name="hero_title">Fast repairs,\nright at your door</string>
-    <string name="hero_subtitle">Book skilled professionals in minutes with clear, upfront pricing.</string>
-    <string name="hero_cta">Book a Service</string>
-    <string name="hero_secondary_cta">Explore</string>
+    <string name="dashboard_welcome_user">Welcome, %1$s</string>
+    <string name="dashboard_welcome_guest">Welcome to Fixora</string>
+    <string name="dashboard_admin_badge">Admin View · All Apartments</string>
+    <string name="hero_badge">Quick Report</string>
+    <string name="hero_title">Spot an apartment issue?</string>
+    <string name="hero_subtitle">Log plumbing, electrical, or maintenance complaints in seconds.</string>
+    <string name="hero_cta">Quick Complaint</string>
+    <string name="hero_secondary_cta">Guides</string>
+
+    <!-- Dashboard Stats & Sections -->
+    <string name="section_overview">Complaint Statistics</string>
+    <string name="stat_total">Total</string>
+    <string name="stat_open">Open</string>
+    <string name="stat_resolved">Resolved</string>
+    <string name="section_recent_complaints">Recent Complaints</string>
+    <string name="section_learning_materials">Learning Materials</string>
+    <string name="empty_complaints_title">No complaints yet</string>
+    <string name="empty_complaints_body">Tap Quick Complaint above to report your first apartment issue.</string>
+
+    <!-- Quick Complaint Dialog -->
+    <string name="qc_title">Quick Complaint</string>
+    <string name="qc_subtitle">Submit an apartment issue and track progress right from Home.</string>
+    <string name="qc_hint_title">Complaint title</string>
+    <string name="qc_hint_desc">Describe the issue</string>
+    <string name="qc_hint_location">Flat / Area location</string>
+    <string name="qc_label_category">Category</string>
+    <string name="qc_label_priority">Priority</string>
+    <string name="qc_submit">Submit Complaint</string>
+    <string name="qc_success_title">Complaint Submitted</string>
+    <string name="qc_success_body">Your complaint \"%1$s\" has been logged and is now pending review.</string>
+    <string name="logout_title">Sign Out</string>
+    <string name="logout_body">Signed in as %1$s. Would you like to sign out of Fixora?</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_mark_resolved">Mark Resolved</string>
+    <string name="bookmark_saved">Saved to your materials</string>
+    <string name="bookmark_removed">Removed from saved materials</string>
+    <string name="complaint_deleted">Complaint deleted</string>
+    <string name="complaint_resolved">Complaint marked as resolved</string>
+    <string name="logout_cd">Sign out</string>
 
     <!-- Sections -->
     <string name="section_services">Services</string>
