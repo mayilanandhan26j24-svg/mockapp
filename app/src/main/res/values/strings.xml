@@ -148,6 +148,22 @@
     <string name="placeholder_price">$0</string>
     <string name="placeholder_rating">0.0</string>
 
+    <!-- Submit Complaint Screen -->
+    <string name="sc_title">Submit Complaint</string>
+    <string name="sc_subtitle">Provide full details so our apartment team can resolve it quickly.</string>
+    <string name="sc_label_block">Apartment Block</string>
+    <string name="sc_hint_flat">Flat number (e.g., 204)</string>
+    <string name="sc_label_photo">Photo Attachment (optional)</string>
+    <string name="sc_pick_photo">Choose Photo</string>
+    <string name="sc_remove_photo">Remove</string>
+    <string name="sc_hint_date">Submission date</string>
+    <string name="sc_err_title">Title must be between 4 and 120 characters.</string>
+    <string name="sc_err_desc">Description must be between 10 and 1500 characters.</string>
+    <string name="sc_err_flat">Please enter your flat number.</string>
+    <string name="sc_err_photo_size">Image must be under 5 MB.</string>
+    <string name="sc_photo_attached">Photo ready to attach</string>
+    <string name="sc_success_body">Your complaint \"%1$s\" for %2$s has been saved.</string>
+
     <!-- Preview Messages -->
     <string name="msg_search_clicked">Search coming in the next build</string>
     <string name="msg_notifications_clicked">No new notifications yet</string>

@@ -1,5 +1,6 @@
 package com.fixora.app.ui.fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -146,9 +147,7 @@ public class HomeFragment extends Fragment {
     }
 
     private void openQuickComplaint(@NonNull View root) {
-        User currentUser = BackendServiceFactory.getAuthService(requireContext()).getCurrentUser();
-        DashboardUiHelper.showQuickComplaintDialog(
-                requireActivity(), dbHelper, complaintRepository, currentUser, root, () -> refresh(root));
+        startActivity(new Intent(requireContext(), com.fixora.app.SubmitComplaintActivity.class));
     }
 
     private void switchTab(int tabId) {

@@ -41,6 +41,20 @@ public class ComplaintRepository {
             @Nullable String location,
             @Nullable String priority,
             @Nullable String imageUrl) {
+        return addComplaint(actor, categoryId, title, description, location, priority,
+                imageUrl, System.currentTimeMillis());
+    }
+
+    @NonNull
+    public ComplaintOperationResult<Complaint> addComplaint(
+            @Nullable User actor,
+            @Nullable String categoryId,
+            @Nullable String title,
+            @Nullable String description,
+            @Nullable String location,
+            @Nullable String priority,
+            @Nullable String imageUrl,
+            long submittedAtMillis) {
         if (actor == null || !InputValidator.isNotEmpty(actor.getId())) {
             return ComplaintOperationResult.failure("Please sign in to submit a complaint.");
         }
@@ -75,6 +89,10 @@ public class ComplaintRepository {
                 priorityOrDefault(priority));
         complaint.setUserName(actor.getFullName());
         complaint.setImageUrl(imageUrl != null ? imageUrl.trim() : "");
+        if (submittedAtMillis > 0L) {
+            complaint.setCreatedAt(submittedAtMillis);
+            complaint.setUpdatedAt(submittedAtMillis);
+        }
 
         try {
             boolean inserted = dbHelper.insertComplaint(complaint);

@@ -1,5 +1,6 @@
 package com.fixora.app.ui.fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -41,11 +42,8 @@ public class ComplaintsFragment extends Fragment {
         complaintRepository = new ComplaintRepository(dbHelper);
         containerComplaints = view.findViewById(R.id.containerAllComplaints);
 
-        view.findViewById(R.id.btnNewComplaint).setOnClickListener(v -> {
-            User currentUser = BackendServiceFactory.getAuthService(requireContext()).getCurrentUser();
-            DashboardUiHelper.showQuickComplaintDialog(
-                    requireActivity(), dbHelper, complaintRepository, currentUser, view, () -> refresh(view));
-        });
+        view.findViewById(R.id.btnNewComplaint).setOnClickListener(
+                v -> startActivity(new Intent(requireContext(), com.fixora.app.SubmitComplaintActivity.class)));
 
         ChipGroup chipGroup = view.findViewById(R.id.chipGroupComplaintFilter);
         chipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
@@ -96,8 +94,7 @@ public class ComplaintsFragment extends Fragment {
                     getString(R.string.empty_complaints_title),
                     getString(R.string.empty_complaints_body),
                     getString(R.string.hero_cta),
-                    () -> DashboardUiHelper.showQuickComplaintDialog(
-                            requireActivity(), dbHelper, complaintRepository, currentUser, root, () -> refresh(root)));
+                    () -> startActivity(new Intent(requireContext(), com.fixora.app.SubmitComplaintActivity.class)));
             containerComplaints.addView(empty);
             return;
         }
