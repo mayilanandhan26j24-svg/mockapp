@@ -3,6 +3,7 @@ package com.fixora.app.ui.fragments;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.view.LayoutInflater;
@@ -31,6 +32,7 @@ import com.fixora.app.models.SavedMaterial;
 import com.fixora.app.models.User;
 import com.fixora.app.ui.components.FixoraDialog;
 import com.fixora.app.ui.components.TextFieldHelper;
+import com.fixora.app.utils.ComplaintStatusHelper;
 import com.fixora.app.utils.DateFormatter;
 import com.fixora.app.utils.InputValidator;
 import com.google.android.material.snackbar.Snackbar;
@@ -75,7 +77,12 @@ final class DashboardUiHelper {
         tvTitle.setText(complaint.getTitle());
         tvMeta.setText(complaint.getCategoryName() + " · " + complaint.getLocation());
         tvTime.setText(DateFormatter.formatRelative(complaint.getCreatedAt()));
-        tvStatus.setText(complaint.getStatus().replace('_', ' '));
+        tvStatus.setText(ComplaintStatusHelper.getDisplayLabel(complaint.getStatus()));
+        tvStatus.setBackgroundTintList(ColorStateList.valueOf(
+                ContextCompat.getColor(parent.getContext(),
+                        ComplaintStatusHelper.getBadgeBackgroundRes(complaint.getStatus()))));
+        tvStatus.setTextColor(ContextCompat.getColor(parent.getContext(),
+                ComplaintStatusHelper.getBadgeTextRes(complaint.getStatus())));
         tvPriority.setText(complaint.getPriority());
         card.setOnClickListener(onClick);
         return card;

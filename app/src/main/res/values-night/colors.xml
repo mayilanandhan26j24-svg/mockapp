@@ -14,9 +14,19 @@
     <color name="brand_accent_container">#FF172554</color>
     <color name="brand_on_accent_container">#FFBFDBFE</color>
 
+    <!-- Semantic Status Tracking (Dark) -->
+    <color name="status_pending_fg">#FFFCD34D</color>
+    <color name="status_pending_bg">#FF451A03</color>
+    <color name="status_progress_fg">#FF93C5FD</color>
+    <color name="status_progress_bg">#FF1E3A8A</color>
+    <color name="status_resolved_fg">#FF4ADE80</color>
+    <color name="status_resolved_bg">#FF052E16</color>
+    <color name="status_rejected_fg">#FFFCA5A5</color>
+    <color name="status_rejected_bg">#FF450A0A</color>
+
     <!-- Semantic (Dark) -->
-    <color name="status_success_bg">#FF1E3A8A</color>
-    <color name="status_warning_bg">#FF1E293B</color>
+    <color name="status_success_bg">#FF052E16</color>
+    <color name="status_warning_bg">#FF451A03</color>
     <color name="status_error_bg">#FF450A0A</color>
 
     <!-- Dark Slate & White Neutrals -->

@@ -1,16 +1,24 @@
 package com.fixora.app;
 
+import android.app.Dialog;
+import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -22,10 +30,13 @@ import com.fixora.app.database.ComplaintRepository;
 import com.fixora.app.models.Complaint;
 import com.fixora.app.models.User;
 import com.fixora.app.ui.components.FixoraDialog;
+import com.fixora.app.ui.components.TextFieldHelper;
+import com.fixora.app.utils.ComplaintStatusHelper;
 import com.fixora.app.utils.DateFormatter;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.textfield.TextInputLayout;
 
 import java.io.File;
 import java.util.Locale;
@@ -92,9 +103,13 @@ public class ComplaintDetailsActivity extends AppCompatActivity {
         TextView tvAssigned = findViewById(R.id.tvCdAssigned);
         TextView tvNote = findViewById(R.id.tvCdResolutionNote);
 
-        String formattedStatus = c.getStatus().replace('_', ' ');
+        String formattedStatus = ComplaintStatusHelper.getDisplayLabel(c.getStatus());
         ivCategoryIcon.setImageResource(resolveCategoryIcon(c.getCategoryId()));
         tvStatusBadge.setText(formattedStatus);
+        tvStatusBadge.setBackgroundTintList(ColorStateList.valueOf(
+                ContextCompat.getColor(this, ComplaintStatusHelper.getBadgeBackgroundRes(c.getStatus()))));
+        tvStatusBadge.setTextColor(ContextCompat.getColor(
+                this, ComplaintStatusHelper.getBadgeTextRes(c.getStatus())));
         tvPriorityBadge.setText(c.getPriority());
         tvTitle.setText(c.getTitle());
         tvCategoryTop.setText(c.getCategoryName());
@@ -119,7 +134,66 @@ public class ComplaintDetailsActivity extends AppCompatActivity {
             tvNote.setVisibility(View.GONE);
         }
 
+        renderStatusTracker(c);
         renderPhoto(c.getImageUrl());
+    }
+
+    private void renderStatusTracker(@NonNull Complaint c) {
+        View tracker = findViewById(R.id.includeStatusTracker);
+        TextView tvDesc = tracker.findViewById(R.id.tvTrackerDescription);
+        View layoutSteps = tracker.findViewById(R.id.layoutTrackerSteps);
+        View layoutRejected = tracker.findViewById(R.id.layoutTrackerRejected);
+        View dotPending = tracker.findViewById(R.id.dotPending);
+        View dotProgress = tracker.findViewById(R.id.dotProgress);
+        View dotResolved = tracker.findViewById(R.id.dotResolved);
+        View line1 = tracker.findViewById(R.id.line1);
+        View line2 = tracker.findViewById(R.id.line2);
+        TextView lblPending = tracker.findViewById(R.id.lblPending);
+        TextView lblProgress = tracker.findViewById(R.id.lblProgress);
+        TextView lblResolved = tracker.findViewById(R.id.lblResolved);
+        TextView tvUpdated = tracker.findViewById(R.id.tvTrackerUpdated);
+        TextView tvResolvedAt = tracker.findViewById(R.id.tvTrackerResolvedAt);
+
+        tvDesc.setText(ComplaintStatusHelper.getStatusDescription(c.getStatus()));
+        tvUpdated.setText(getString(R.string.tracker_last_updated, DateFormatter.formatDateTime(c.getUpdatedAt())));
+
+        int step = ComplaintStatusHelper.getStepIndex(c.getStatus());
+        int inactive = ContextCompat.getColor(this, R.color.card_stroke);
+        int textMuted = ContextCompat.getColor(this, R.color.text_hint);
+        int pendingColor = ContextCompat.getColor(this, R.color.status_pending_fg);
+        int progressColor = ContextCompat.getColor(this, R.color.status_progress_fg);
+        int resolvedColor = ContextCompat.getColor(this, R.color.status_resolved_fg);
+
+        if (step == ComplaintStatusHelper.STEP_REJECTED) {
+            layoutSteps.setVisibility(View.GONE);
+            layoutRejected.setVisibility(View.VISIBLE);
+            tvResolvedAt.setVisibility(View.GONE);
+            return;
+        }
+
+        layoutSteps.setVisibility(View.VISIBLE);
+        layoutRejected.setVisibility(View.GONE);
+
+        dotPending.setBackgroundTintList(ColorStateList.valueOf(pendingColor));
+        lblPending.setTextColor(pendingColor);
+
+        boolean reachedProgress = step >= ComplaintStatusHelper.STEP_IN_PROGRESS;
+        boolean reachedResolved = step >= ComplaintStatusHelper.STEP_RESOLVED;
+
+        line1.setBackgroundColor(reachedProgress ? progressColor : inactive);
+        dotProgress.setBackgroundTintList(ColorStateList.valueOf(reachedProgress ? progressColor : inactive));
+        lblProgress.setTextColor(reachedProgress ? progressColor : textMuted);
+
+        line2.setBackgroundColor(reachedResolved ? resolvedColor : inactive);
+        dotResolved.setBackgroundTintList(ColorStateList.valueOf(reachedResolved ? resolvedColor : inactive));
+        lblResolved.setTextColor(reachedResolved ? resolvedColor : textMuted);
+
+        if (reachedResolved && c.getResolvedAt() > 0L) {
+            tvResolvedAt.setVisibility(View.VISIBLE);
+            tvResolvedAt.setText(getString(R.string.tracker_resolved_on, DateFormatter.formatDateTime(c.getResolvedAt())));
+        } else {
+            tvResolvedAt.setVisibility(View.GONE);
+        }
     }
 
     private void renderPhoto(@NonNull String imageUrl) {
@@ -150,14 +224,16 @@ public class ComplaintDetailsActivity extends AppCompatActivity {
     private void bindActionButtons(@NonNull Complaint c) {
         MaterialButton btnInProgress = findViewById(R.id.btnCdMarkInProgress);
         MaterialButton btnResolved = findViewById(R.id.btnCdMarkResolved);
+        MaterialButton btnRejected = findViewById(R.id.btnCdMarkRejected);
         MaterialButton btnDelete = findViewById(R.id.btnCdDelete);
 
         boolean isAdmin = currentUser != null && currentUser.isAdmin();
 
         if (isAdmin && Complaint.STATUS_PENDING.equalsIgnoreCase(c.getStatus())) {
             btnInProgress.setVisibility(View.VISIBLE);
-            btnInProgress.setOnClickListener(v -> updateStatus(
-                    Complaint.STATUS_IN_PROGRESS, "Work started by maintenance team.",
+            btnInProgress.setOnClickListener(v -> promptStatusUpdate(
+                    getString(R.string.action_mark_in_progress),
+                    Complaint.STATUS_IN_PROGRESS,
                     getString(R.string.complaint_in_progress)));
         } else {
             btnInProgress.setVisibility(View.GONE);
@@ -165,11 +241,18 @@ public class ComplaintDetailsActivity extends AppCompatActivity {
 
         if (isAdmin && c.isOpen()) {
             btnResolved.setVisibility(View.VISIBLE);
-            btnResolved.setOnClickListener(v -> updateStatus(
-                    Complaint.STATUS_RESOLVED, "Resolved by admin.",
+            btnResolved.setOnClickListener(v -> promptStatusUpdate(
+                    getString(R.string.action_mark_resolved),
+                    Complaint.STATUS_RESOLVED,
                     getString(R.string.complaint_resolved)));
+            btnRejected.setVisibility(View.VISIBLE);
+            btnRejected.setOnClickListener(v -> promptStatusUpdate(
+                    getString(R.string.action_mark_rejected),
+                    Complaint.STATUS_REJECTED,
+                    getString(R.string.complaint_rejected)));
         } else {
             btnResolved.setVisibility(View.GONE);
+            btnRejected.setVisibility(View.GONE);
         }
 
         if (ComplaintAccessPolicy.canDelete(currentUser, c)) {
@@ -194,6 +277,31 @@ public class ComplaintDetailsActivity extends AppCompatActivity {
         } else {
             btnDelete.setVisibility(View.GONE);
         }
+    }
+
+    private void promptStatusUpdate(String dialogTitle, String newStatus, String successMsg) {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        View content = LayoutInflater.from(this).inflate(R.layout.dialog_status_note, null);
+
+        TextView tvTitle = content.findViewById(R.id.tvStatusDialogTitle);
+        TextInputLayout tilNote = content.findViewById(R.id.tilStatusNote);
+        tvTitle.setText(dialogTitle);
+
+        content.findViewById(R.id.btnStatusCancel).setOnClickListener(v -> dialog.dismiss());
+        content.findViewById(R.id.btnStatusConfirm).setOnClickListener(v -> {
+            String note = TextFieldHelper.getText(tilNote);
+            dialog.dismiss();
+            updateStatus(newStatus, note.isEmpty() ? null : note, successMsg);
+        });
+
+        dialog.setContentView(content);
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        dialog.show();
     }
 
     private void updateStatus(String newStatus, String note, String successMsg) {

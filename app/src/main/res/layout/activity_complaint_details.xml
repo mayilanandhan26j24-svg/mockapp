@@ -159,6 +159,13 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Status Tracking Timeline -->
+            <include
+                android:id="@+id/includeStatusTracker"
+                layout="@layout/view_status_tracker"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
             <!-- Description Card -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Fixore.Card"
@@ -312,6 +319,17 @@
                 android:layout_marginTop="@dimen/space_sm"
                 android:text="@string/action_mark_resolved"
                 android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCdMarkRejected"
+                style="@style/Fixore.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:text="@string/action_mark_rejected"
+                android:textColor="@color/status_rejected_fg"
+                android:visibility="gone"
+                app:strokeColor="@color/status_rejected_fg" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCdDelete"

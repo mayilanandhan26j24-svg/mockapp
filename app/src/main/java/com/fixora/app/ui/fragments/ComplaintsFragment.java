@@ -162,6 +162,8 @@ public class ComplaintsFragment extends Fragment {
                 selectedStatus = Complaint.STATUS_IN_PROGRESS;
             } else if (checkedId == R.id.chipResolved) {
                 selectedStatus = Complaint.STATUS_RESOLVED;
+            } else if (checkedId == R.id.chipRejected) {
+                selectedStatus = Complaint.STATUS_REJECTED;
             } else {
                 selectedStatus = "";
             }
