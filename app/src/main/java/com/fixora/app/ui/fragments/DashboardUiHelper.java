@@ -2,6 +2,7 @@ package com.fixora.app.ui.fragments;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.view.LayoutInflater;
@@ -17,6 +18,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
+import com.fixora.app.ComplaintDetailsActivity;
 import com.fixora.app.R;
 import com.fixora.app.database.ComplaintAccessPolicy;
 import com.fixora.app.database.ComplaintOperationResult;
@@ -141,53 +143,9 @@ final class DashboardUiHelper {
             @NonNull Complaint complaint,
             @NonNull View snackAnchor,
             @NonNull Runnable onChanged) {
-        StringBuilder details = new StringBuilder();
-        details.append(complaint.getDescription())
-                .append("\n\nCategory: ").append(complaint.getCategoryName())
-                .append("\nLocation: ").append(complaint.getLocation())
-                .append("\nPriority: ").append(complaint.getPriority())
-                .append("\nStatus: ").append(complaint.getStatus().replace('_', ' '))
-                .append("\nReported: ").append(DateFormatter.formatDateTime(complaint.getCreatedAt()));
-        if (!complaint.getResolutionNote().isEmpty()) {
-            details.append("\nNote: ").append(complaint.getResolutionNote());
-        }
-
-        if (currentUser != null && currentUser.isAdmin() && complaint.isOpen()) {
-            FixoraDialog.showConfirm(
-                    activity,
-                    complaint.getTitle(),
-                    details.toString(),
-                    activity.getString(R.string.action_mark_resolved),
-                    activity.getString(R.string.action_ok),
-                    false,
-                    () -> {
-                        ComplaintOperationResult<Complaint> res = repository.updateComplaintStatus(
-                                currentUser, complaint.getId(), Complaint.STATUS_RESOLVED, "Resolved by admin.");
-                        Snackbar.make(snackAnchor, res.isSuccess()
-                                ? activity.getString(R.string.complaint_resolved)
-                                : res.getErrorMessage(), Snackbar.LENGTH_SHORT).show();
-                        onChanged.run();
-                    });
-        } else if (ComplaintAccessPolicy.canDelete(currentUser, complaint)) {
-            FixoraDialog.showConfirm(
-                    activity,
-                    complaint.getTitle(),
-                    details.toString(),
-                    activity.getString(R.string.action_delete),
-                    activity.getString(R.string.action_ok),
-                    true,
-                    () -> {
-                        ComplaintOperationResult<Boolean> res =
-                                repository.deleteComplaint(currentUser, complaint.getId());
-                        Snackbar.make(snackAnchor, res.isSuccess()
-                                ? activity.getString(R.string.complaint_deleted)
-                                : res.getErrorMessage(), Snackbar.LENGTH_SHORT).show();
-                        onChanged.run();
-                    });
-        } else {
-            FixoraDialog.showInfo(activity, complaint.getTitle(), details.toString(),
-                    activity.getString(R.string.action_ok), null);
-        }
+        Intent intent = new Intent(activity, ComplaintDetailsActivity.class);
+        intent.putExtra(ComplaintDetailsActivity.EXTRA_COMPLAINT_ID, complaint.getId());
+        activity.startActivity(intent);
     }
 
     static void showQuickComplaintDialog(

@@ -175,6 +175,24 @@
     <string name="sc_photo_attached">Photo ready to attach</string>
     <string name="sc_success_body">Your complaint \"%1$s\" for %2$s has been saved.</string>
 
+    <!-- Complaint Details -->
+    <string name="cd_title">Complaint Details</string>
+    <string name="cd_description_label">Description</string>
+    <string name="cd_details_label">Details</string>
+    <string name="cd_category_label">Category</string>
+    <string name="cd_location_label">Location</string>
+    <string name="cd_date_label">Submitted Date</string>
+    <string name="cd_status_label">Current Status</string>
+    <string name="cd_assigned_label">Assigned To</string>
+    <string name="cd_note_label">Resolution Note</string>
+    <string name="cd_priority_label">Priority</string>
+    <string name="cd_photo_label">Attached Photo</string>
+    <string name="cd_not_found">Complaint could not be loaded or access was denied.</string>
+    <string name="cd_delete_confirm_title">Delete Complaint?</string>
+    <string name="cd_delete_confirm_body">This will permanently remove \"%1$s\".</string>
+    <string name="action_mark_in_progress">Mark In Progress</string>
+    <string name="complaint_in_progress">Status updated to In Progress</string>
+
     <!-- Preview Messages -->
     <string name="msg_search_clicked">Search coming in the next build</string>
     <string name="msg_notifications_clicked">No new notifications yet</string>
