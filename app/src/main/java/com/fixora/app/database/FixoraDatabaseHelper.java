@@ -62,74 +62,12 @@ public class FixoraDatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(SavedMaterials.CREATE_TABLE);
         db.execSQL(SavedMaterials.CREATE_IDX_USER);
 
-        seedDefaultCategories(db);
-        seedDefaultLearningMaterials(db);
+        SampleDataSeeder.seedDatabase(db);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // Handle incremental schema migrations here as DATABASE_VERSION increases.
-    }
-
-    private void seedDefaultCategories(SQLiteDatabase db) {
-        long now = System.currentTimeMillis();
-        insertCategoryInternal(db, new Category("cat_electrical", "Electrical", "Power, switches, lighting & wiring", "ic_bolt", 1), now);
-        insertCategoryInternal(db, new Category("cat_plumbing", "Plumbing", "Leaks, taps, pipes & drainage", "ic_water_drop", 2), now);
-        insertCategoryInternal(db, new Category("cat_ac", "AC & Repair", "Cooling, HVAC & appliance repairs", "ic_ac_unit", 3), now);
-        insertCategoryInternal(db, new Category("cat_cleaning", "Cleaning", "Common areas, lobbies & sanitation", "ic_cleaning", 4), now);
-        insertCategoryInternal(db, new Category("cat_painting", "Painting", "Walls, seepage marks & touch-ups", "ic_paint", 5), now);
-        insertCategoryInternal(db, new Category("cat_handyman", "Handyman", "Doors, locks, carpentry & general fixes", "ic_wrench", 6), now);
-    }
-
-    private void seedDefaultLearningMaterials(SQLiteDatabase db) {
-        long now = System.currentTimeMillis();
-        LearningMaterial m1 = new LearningMaterial(
-                "mat_breaker",
-                "Resetting a Tripped Circuit Breaker",
-                "Simple, safe steps to restore apartment power before raising a ticket.",
-                "1. Turn off heavy appliances.\n2. Open the distribution panel and locate the tripped switch.\n3. Push it firmly to OFF, then back to ON.\n4. If it trips again immediately, leave it off and submit an Electrical complaint in Fixora.",
-                "cat_electrical", "Electrical", LearningMaterial.TYPE_GUIDE, 3);
-        m1.setFeatured(true);
-
-        LearningMaterial m2 = new LearningMaterial(
-                "mat_leak",
-                "Quick Guide to Handling Water Leaks",
-                "Limit water damage in minutes while waiting for the apartment plumber.",
-                "1. Close the nearest shut-off valve clockwise.\n2. Place a bucket and dry towels under the leak.\n3. Keep electrical outlets and cords away from wet floors.\n4. Snap a clear photo and report it under Plumbing with High priority.",
-                "cat_plumbing", "Plumbing", LearningMaterial.TYPE_CHECKLIST, 4);
-        m2.setFeatured(true);
-
-        LearningMaterial m3 = new LearningMaterial(
-                "mat_ac_filter",
-                "Monthly AC Filter Care Checklist",
-                "Boost cooling efficiency and reduce electricity bills with routine care.",
-                "1. Switch off the AC power supply.\n2. Open the front panel and gently slide out the dust filters.\n3. Rinse with lukewarm water and air dry completely.\n4. Reinsert filters and test airflow after 10 minutes.",
-                "cat_ac", "AC & Repair", LearningMaterial.TYPE_CHECKLIST, 3);
-
-        LearningMaterial m4 = new LearningMaterial(
-                "mat_drain",
-                "Preventing Kitchen & Bathroom Drain Clogs",
-                "Everyday habits that keep apartment pipelines flowing smoothly.",
-                "1. Never pour cooking oil or grease down sinks.\n2. Use mesh drain strainers in kitchens and showers.\n3. Flush drains weekly with hot water.\n4. Report slow drainage early before a full blockage forms.",
-                "cat_plumbing", "Plumbing", LearningMaterial.TYPE_ARTICLE, 2);
-
-        insertMaterialInternal(db, m1, now);
-        insertMaterialInternal(db, m2, now);
-        insertMaterialInternal(db, m3, now);
-        insertMaterialInternal(db, m4, now);
-    }
-
-    private void insertCategoryInternal(SQLiteDatabase db, Category category, long now) {
-        ContentValues cv = toCategoryValues(category);
-        cv.put(Categories.CREATED_AT, now);
-        db.insertWithOnConflict(Categories.TABLE, null, cv, SQLiteDatabase.CONFLICT_IGNORE);
-    }
-
-    private void insertMaterialInternal(SQLiteDatabase db, LearningMaterial material, long now) {
-        ContentValues cv = toMaterialValues(material);
-        cv.put(LearningMaterials.CREATED_AT, now);
-        cv.put(LearningMaterials.UPDATED_AT, now);
-        db.insertWithOnConflict(LearningMaterials.TABLE, null, cv, SQLiteDatabase.CONFLICT_IGNORE);
     }
 
     // -------------------- USERS --------------------
