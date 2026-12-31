@@ -1,9 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">fixore</string>
-    <string name="welcome_badge">Native Android · Java &amp; XML</string>
-    <string name="app_tagline">Your fixore Android Studio project is ready for feature development.</string>
-    <string name="status_title">Project Initialized</string>
-    <string name="status_body">Built with Material 3 XML layouts, edge-to-edge support, and Java 17 compatibility targeting modern Android devices.</string>
-    <string name="project_meta">Package: com.fixora.app · Min SDK 24</string>
+    <string name="app_name">Fixora</string>
+    <string name="greeting_label">Welcome back</string>
+    <string name="location_label">Your Home · Verified Local Pros</string>
+    <string name="search_hint">Search plumbing, electrical, AC…</string>
+    <string name="notifications_cd">Notifications</string>
+
+    <!-- Hero Banner -->
+    <string name="hero_badge">Trusted Home Services</string>
+    <string name="hero_title">Fast repairs,\nright at your door</string>
+    <string name="hero_subtitle">Book skilled professionals in minutes with clear, upfront pricing.</string>
+    <string name="hero_cta">Book a Service</string>
+    <string name="hero_secondary_cta">Explore</string>
+
+    <!-- Sections -->
+    <string name="section_services">Services</string>
+    <string name="action_see_all">See all</string>
+    <string name="section_featured">Popular Today</string>
+
+    <!-- Categories -->
+    <string name="cat_electrical">Electrical</string>
+    <string name="cat_plumbing">Plumbing</string>
+    <string name="cat_ac">AC &amp; Repair</string>
+    <string name="cat_cleaning">Cleaning</string>
+    <string name="cat_painting">Painting</string>
+    <string name="cat_handyman">Handyman</string>
+
+    <!-- Featured Card -->
+    <string name="featured_badge">Top Rated</string>
+    <string name="featured_title">AC Deep Clean &amp; Tune-Up</string>
+    <string name="featured_meta">45–60 min · Verified specialist</string>
+    <string name="featured_rating">4.9</string>
+    <string name="featured_price">$49</string>
+    <string name="featured_cta">Book Now</string>
+
+    <!-- Bottom Nav -->
+    <string name="nav_home">Home</string>
+    <string name="nav_services">Services</string>
+    <string name="nav_bookings">Bookings</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Preview Messages -->
+    <string name="msg_search_clicked">Search coming in the next build</string>
+    <string name="msg_notifications_clicked">No new notifications yet</string>
+    <string name="msg_book_clicked">Booking flow coming soon</string>
+    <string name="msg_explore_clicked">Showing all Fixora services</string>
+    <string name="msg_category_selected">%1$s selected</string>
+    <string name="msg_nav_selected">%1$s tab selected</string>
 </resources>
