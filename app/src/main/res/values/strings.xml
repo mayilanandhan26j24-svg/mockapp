@@ -2,8 +2,15 @@
 <resources>
     <string name="app_name">Fixora</string>
     <string name="logo_cd">Fixora logo</string>
-    <string name="splash_tagline">Fast, reliable home services</string>
+    <string name="splash_tagline">Better Apartments, Better Living.</string>
     <string name="splash_version">v1.0</string>
+    <string name="login_title">Welcome to Fixora</string>
+    <string name="login_subtitle">Sign in to report issues and track apartment repairs.</string>
+    <string name="hint_email">Email address</string>
+    <string name="action_sign_in">Sign In</string>
+    <string name="login_demo_hint">Demo resident: arjun@fixora.app / Fixora123</string>
+    <string name="login_admin_hint">Demo admin: admin@fixora.app / Admin123</string>
+    <string name="login_use_demo">Fill Demo Resident</string>
     <string name="greeting_label">Welcome back</string>
     <string name="location_label">Your Home · Verified Local Pros</string>
     <string name="search_hint">Search plumbing, electrical, AC…</string>
