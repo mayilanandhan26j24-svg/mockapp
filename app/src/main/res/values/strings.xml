@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">fixore</string>
+    <string name="welcome_badge">Native Android · Java &amp; XML</string>
+    <string name="app_tagline">Your fixore Android Studio project is ready for feature development.</string>
+    <string name="status_title">Project Initialized</string>
+    <string name="status_body">Built with Material 3 XML layouts, edge-to-edge support, and Java 17 compatibility targeting modern Android devices.</string>
+    <string name="project_meta">Package: com.fixora.app · Min SDK 24</string>
+</resources>
