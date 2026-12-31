@@ -67,7 +67,10 @@ public class FixoraDatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Handle incremental schema migrations here as DATABASE_VERSION increases.
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE " + Users.TABLE + " ADD COLUMN " + Users.APARTMENT_NAME + " TEXT DEFAULT ''");
+            db.execSQL("ALTER TABLE " + Users.TABLE + " ADD COLUMN " + Users.FLAT_NUMBER + " TEXT DEFAULT ''");
+        }
     }
 
     // -------------------- USERS --------------------
@@ -441,6 +444,8 @@ public class FixoraDatabaseHelper extends SQLiteOpenHelper {
         cv.put(Users.EMAIL, u.getEmail().trim().toLowerCase(Locale.ROOT));
         cv.put(Users.PHONE, u.getPhone());
         cv.put(Users.ADDRESS, u.getAddress());
+        cv.put(Users.APARTMENT_NAME, u.getApartmentName());
+        cv.put(Users.FLAT_NUMBER, u.getFlatNumber());
         cv.put(Users.ROLE, u.getRole());
         cv.put(Users.PROFILE_IMAGE_URL, u.getProfileImageUrl());
         cv.put(Users.ACTIVE, u.isActive() ? 1 : 0);
@@ -456,6 +461,14 @@ public class FixoraDatabaseHelper extends SQLiteOpenHelper {
         u.setEmail(c.getString(c.getColumnIndexOrThrow(Users.EMAIL)));
         u.setPhone(c.getString(c.getColumnIndexOrThrow(Users.PHONE)));
         u.setAddress(c.getString(c.getColumnIndexOrThrow(Users.ADDRESS)));
+        int aptIdx = c.getColumnIndex(Users.APARTMENT_NAME);
+        if (aptIdx >= 0) {
+            u.setApartmentName(c.getString(aptIdx));
+        }
+        int flatIdx = c.getColumnIndex(Users.FLAT_NUMBER);
+        if (flatIdx >= 0) {
+            u.setFlatNumber(c.getString(flatIdx));
+        }
         u.setRole(c.getString(c.getColumnIndexOrThrow(Users.ROLE)));
         u.setProfileImageUrl(c.getString(c.getColumnIndexOrThrow(Users.PROFILE_IMAGE_URL)));
         u.setActive(c.getInt(c.getColumnIndexOrThrow(Users.ACTIVE)) == 1);

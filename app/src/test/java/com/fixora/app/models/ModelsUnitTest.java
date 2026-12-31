@@ -12,7 +12,9 @@ public class ModelsUnitTest {
 
     @Test
     public void user_roundTripAndInitials() {
-        User user = new User("u1", "Mayil Anandhan", "mayil@example.com", "9876543210", "Chennai", User.ROLE_USER);
+        User user = new User("u1", "Mayil Anandhan", "mayil@example.com", "9876543210", "Green Valley, Flat A-204", User.ROLE_USER);
+        user.setApartmentName("Green Valley");
+        user.setFlatNumber("A-204");
         assertEquals("MA", user.getInitials());
         assertFalse(user.isAdmin());
 
@@ -21,6 +23,8 @@ public class ModelsUnitTest {
         assertEquals(user, restored);
         assertEquals("Mayil Anandhan", restored.getFullName());
         assertEquals("9876543210", restored.getPhone());
+        assertEquals("Green Valley", restored.getApartmentName());
+        assertEquals("A-204", restored.getFlatNumber());
     }
 
     @Test

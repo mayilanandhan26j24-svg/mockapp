@@ -18,6 +18,8 @@ public class SessionManager {
     private static final String KEY_EMAIL = "email";
     private static final String KEY_PHONE = "phone";
     private static final String KEY_ADDRESS = "address";
+    private static final String KEY_APARTMENT_NAME = "apartment_name";
+    private static final String KEY_FLAT_NUMBER = "flat_number";
     private static final String KEY_ROLE = "role";
     private static final String KEY_PROFILE_IMAGE = "profile_image_url";
     private static final String KEY_LOGIN_TIME = "login_time";
@@ -41,6 +43,8 @@ public class SessionManager {
                 .putString(KEY_EMAIL, user.getEmail())
                 .putString(KEY_PHONE, user.getPhone())
                 .putString(KEY_ADDRESS, user.getAddress())
+                .putString(KEY_APARTMENT_NAME, user.getApartmentName())
+                .putString(KEY_FLAT_NUMBER, user.getFlatNumber())
                 .putString(KEY_ROLE, user.getRole())
                 .putString(KEY_PROFILE_IMAGE, user.getProfileImageUrl())
                 .putLong(KEY_LOGIN_TIME, System.currentTimeMillis())
@@ -59,6 +63,8 @@ public class SessionManager {
                 prefs.getString(KEY_PHONE, ""),
                 prefs.getString(KEY_ADDRESS, ""),
                 prefs.getString(KEY_ROLE, User.ROLE_USER));
+        user.setApartmentName(prefs.getString(KEY_APARTMENT_NAME, ""));
+        user.setFlatNumber(prefs.getString(KEY_FLAT_NUMBER, ""));
         user.setProfileImageUrl(prefs.getString(KEY_PROFILE_IMAGE, ""));
         return user;
     }

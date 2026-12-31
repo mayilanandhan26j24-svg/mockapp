@@ -26,7 +26,8 @@ public class FirebaseAuthService implements AuthService {
             @NonNull String fullName,
             @NonNull String email,
             @NonNull String phone,
-            @NonNull String address,
+            @NonNull String apartmentName,
+            @NonNull String flatNumber,
             @NonNull String password,
             @NonNull DataCallback<User> callback) {
         callback.onError(NOT_ENABLED);

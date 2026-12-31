@@ -37,7 +37,8 @@ public class RegisterActivity extends AppCompatActivity {
     private TextInputLayout tilName;
     private TextInputLayout tilEmail;
     private TextInputLayout tilPhone;
-    private TextInputLayout tilApartment;
+    private TextInputLayout tilApartmentName;
+    private TextInputLayout tilFlatNumber;
     private TextInputLayout tilPassword;
     private TextInputLayout tilConfirmPassword;
 
@@ -60,7 +61,8 @@ public class RegisterActivity extends AppCompatActivity {
         tilName = findViewById(R.id.tilRegName);
         tilEmail = findViewById(R.id.tilRegEmail);
         tilPhone = findViewById(R.id.tilRegPhone);
-        tilApartment = findViewById(R.id.tilRegApartment);
+        tilApartmentName = findViewById(R.id.tilRegApartmentName);
+        tilFlatNumber = findViewById(R.id.tilRegFlatNumber);
         tilPassword = findViewById(R.id.tilRegPassword);
         tilConfirmPassword = findViewById(R.id.tilRegConfirmPassword);
 
@@ -77,7 +79,8 @@ public class RegisterActivity extends AppCompatActivity {
         String name = TextFieldHelper.getText(tilName);
         String email = TextFieldHelper.getText(tilEmail);
         String phone = TextFieldHelper.getText(tilPhone);
-        String apartment = TextFieldHelper.getText(tilApartment);
+        String apartmentName = TextFieldHelper.getText(tilApartmentName);
+        String flatNumber = TextFieldHelper.getText(tilFlatNumber);
         String password = TextFieldHelper.getText(tilPassword);
         String confirm = TextFieldHelper.getText(tilConfirmPassword);
 
@@ -90,8 +93,16 @@ public class RegisterActivity extends AppCompatActivity {
             TextFieldHelper.setError(tilEmail, getString(R.string.err_email_invalid));
             valid = false;
         }
-        if (!phone.isEmpty() && !InputValidator.isValidPhone(phone)) {
+        if (!InputValidator.isValidPhone(phone)) {
             TextFieldHelper.setError(tilPhone, getString(R.string.err_phone_invalid));
+            valid = false;
+        }
+        if (!InputValidator.isNotEmpty(apartmentName)) {
+            TextFieldHelper.setError(tilApartmentName, getString(R.string.err_apartment_invalid));
+            valid = false;
+        }
+        if (!InputValidator.isNotEmpty(flatNumber)) {
+            TextFieldHelper.setError(tilFlatNumber, getString(R.string.err_flat_invalid));
             valid = false;
         }
         if (!InputValidator.isValidPassword(password)) {
@@ -107,14 +118,21 @@ public class RegisterActivity extends AppCompatActivity {
         }
 
         loadingDialog.show(getString(R.string.loading_default));
-        authService.signUp(name, email, phone, apartment, password, new DataCallback<User>() {
+        authService.signUp(name, email, phone, apartmentName, flatNumber, password, new DataCallback<User>() {
             @Override
             public void onSuccess(@NonNull User user) {
                 loadingDialog.dismiss();
-                Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(intent);
-                finish();
+                FixoraDialog.showSuccess(
+                        RegisterActivity.this,
+                        getString(R.string.register_success_title),
+                        getString(R.string.register_success_body, user.getFullName()),
+                        getString(R.string.action_continue),
+                        () -> {
+                            Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            startActivity(intent);
+                            finish();
+                        });
             }
 
             @Override
@@ -129,7 +147,8 @@ public class RegisterActivity extends AppCompatActivity {
         tilName.setError(null);
         tilEmail.setError(null);
         tilPhone.setError(null);
-        tilApartment.setError(null);
+        tilApartmentName.setError(null);
+        tilFlatNumber.setError(null);
         tilPassword.setError(null);
         tilConfirmPassword.setError(null);
     }

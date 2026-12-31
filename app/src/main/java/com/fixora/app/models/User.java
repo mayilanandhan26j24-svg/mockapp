@@ -22,6 +22,8 @@ public class User implements Serializable {
     private String email;
     private String phone;
     private String address;
+    private String apartmentName;
+    private String flatNumber;
     private String role;
     private String profileImageUrl;
     private boolean active;
@@ -34,6 +36,8 @@ public class User implements Serializable {
         this.email = "";
         this.phone = "";
         this.address = "";
+        this.apartmentName = "";
+        this.flatNumber = "";
         this.role = ROLE_USER;
         this.profileImageUrl = "";
         this.active = true;
@@ -96,6 +100,22 @@ public class User implements Serializable {
 
     public void setAddress(String address) {
         this.address = address != null ? address : "";
+    }
+
+    public String getApartmentName() {
+        return apartmentName;
+    }
+
+    public void setApartmentName(String apartmentName) {
+        this.apartmentName = apartmentName != null ? apartmentName : "";
+    }
+
+    public String getFlatNumber() {
+        return flatNumber;
+    }
+
+    public void setFlatNumber(String flatNumber) {
+        this.flatNumber = flatNumber != null ? flatNumber : "";
     }
 
     public String getRole() {
@@ -169,6 +189,8 @@ public class User implements Serializable {
         map.put("email", email);
         map.put("phone", phone);
         map.put("address", address);
+        map.put("apartmentName", apartmentName);
+        map.put("flatNumber", flatNumber);
         map.put("role", role);
         map.put("profileImageUrl", profileImageUrl);
         map.put("active", active);
@@ -185,6 +207,8 @@ public class User implements Serializable {
         user.setEmail(ModelMapUtils.getString(map, "email", ""));
         user.setPhone(ModelMapUtils.getString(map, "phone", ""));
         user.setAddress(ModelMapUtils.getString(map, "address", ""));
+        user.setApartmentName(ModelMapUtils.getString(map, "apartmentName", ""));
+        user.setFlatNumber(ModelMapUtils.getString(map, "flatNumber", ""));
         user.setRole(ModelMapUtils.getString(map, "role", ROLE_USER));
         user.setProfileImageUrl(ModelMapUtils.getString(map, "profileImageUrl", ""));
         user.setActive(ModelMapUtils.getBoolean(map, "active", true));

@@ -50,17 +50,33 @@ public class LocalAuthService implements AuthService {
             @NonNull String fullName,
             @NonNull String email,
             @NonNull String phone,
-            @NonNull String address,
+            @NonNull String apartmentName,
+            @NonNull String flatNumber,
             @NonNull String password,
             @NonNull DataCallback<User> callback) {
         String cleanName = InputValidator.sanitize(fullName);
         String cleanEmail = email.trim().toLowerCase(Locale.ROOT);
+        String cleanPhone = InputValidator.sanitize(phone);
+        String cleanApartment = InputValidator.sanitize(apartmentName);
+        String cleanFlat = InputValidator.sanitize(flatNumber);
         if (!InputValidator.isValidName(cleanName)) {
             callback.onError("Please enter your full name.");
             return;
         }
         if (!InputValidator.isValidEmail(cleanEmail)) {
             callback.onError(ErrorMessageHelper.fromCode("ERROR_INVALID_EMAIL"));
+            return;
+        }
+        if (!InputValidator.isValidPhone(cleanPhone)) {
+            callback.onError("Please enter a valid phone number.");
+            return;
+        }
+        if (!InputValidator.isNotEmpty(cleanApartment)) {
+            callback.onError("Please enter your apartment name.");
+            return;
+        }
+        if (!InputValidator.isNotEmpty(cleanFlat)) {
+            callback.onError("Please enter your flat number.");
             return;
         }
         if (!InputValidator.isValidPassword(password)) {
@@ -71,14 +87,17 @@ public class LocalAuthService implements AuthService {
             callback.onError(ErrorMessageHelper.fromCode("ERROR_EMAIL_ALREADY_IN_USE"));
             return;
         }
+        String formattedAddress = cleanApartment + ", Flat " + cleanFlat;
         String userId = "usr_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
         User user = new User(
                 userId,
                 cleanName,
                 cleanEmail,
-                InputValidator.sanitize(phone),
-                InputValidator.sanitize(address),
+                cleanPhone,
+                formattedAddress,
                 User.ROLE_USER);
+        user.setApartmentName(cleanApartment);
+        user.setFlatNumber(cleanFlat);
         boolean inserted = dbHelper.insertUser(user, password);
         if (!inserted) {
             callback.onError(ErrorMessageHelper.generic());

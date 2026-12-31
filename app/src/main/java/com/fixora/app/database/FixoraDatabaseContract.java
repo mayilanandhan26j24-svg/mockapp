@@ -3,7 +3,7 @@ package com.fixora.app.database;
 public final class FixoraDatabaseContract {
 
     public static final String DATABASE_NAME = "fixora.db";
-    public static final int DATABASE_VERSION = 1;
+    public static final int DATABASE_VERSION = 2;
 
     private FixoraDatabaseContract() {
     }
@@ -15,6 +15,8 @@ public final class FixoraDatabaseContract {
         public static final String EMAIL = "email";
         public static final String PHONE = "phone";
         public static final String ADDRESS = "address";
+        public static final String APARTMENT_NAME = "apartment_name";
+        public static final String FLAT_NUMBER = "flat_number";
         public static final String ROLE = "role";
         public static final String PROFILE_IMAGE_URL = "profile_image_url";
         public static final String PASSWORD_HASH = "password_hash";
@@ -29,6 +31,8 @@ public final class FixoraDatabaseContract {
                         + EMAIL + " TEXT NOT NULL UNIQUE, "
                         + PHONE + " TEXT DEFAULT '', "
                         + ADDRESS + " TEXT DEFAULT '', "
+                        + APARTMENT_NAME + " TEXT DEFAULT '', "
+                        + FLAT_NUMBER + " TEXT DEFAULT '', "
                         + ROLE + " TEXT NOT NULL DEFAULT 'USER', "
                         + PROFILE_IMAGE_URL + " TEXT DEFAULT '', "
                         + PASSWORD_HASH + " TEXT NOT NULL DEFAULT '', "

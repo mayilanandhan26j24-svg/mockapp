@@ -134,7 +134,7 @@
                     style="@style/Fixore.TextInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/hint_phone_optional"
+                    android:hint="@string/hint_phone"
                     app:errorEnabled="true"
                     app:startIconDrawable="@drawable/ic_phone">
 
@@ -148,20 +148,38 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilRegApartment"
+                    android:id="@+id/tilRegApartmentName"
                     style="@style/Fixore.TextInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/hint_apartment_optional"
+                    android:hint="@string/hint_apartment_name"
                     app:errorEnabled="true"
-                    app:startIconDrawable="@drawable/ic_location">
+                    app:startIconDrawable="@drawable/ic_home">
 
                     <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etRegApartment"
+                        android:id="@+id/etRegApartmentName"
                         style="@style/Fixore.TextInputEditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:inputType="textCapWords"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilRegFlatNumber"
+                    style="@style/Fixore.TextInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_flat_number"
+                    app:errorEnabled="true"
+                    app:startIconDrawable="@drawable/ic_location">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etRegFlatNumber"
+                        style="@style/Fixore.TextInputEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapCharacters"
                         android:maxLines="1" />
                 </com.google.android.material.textfield.TextInputLayout>
 

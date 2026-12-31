@@ -18,11 +18,14 @@
     <string name="register_title">Create Account</string>
     <string name="register_subtitle">Join Fixora to report issues and stay updated on apartment care.</string>
     <string name="hint_full_name">Full name</string>
-    <string name="hint_phone_optional">Phone number (optional)</string>
-    <string name="hint_apartment_optional">Flat / Block (optional)</string>
+    <string name="hint_phone">Phone number</string>
+    <string name="hint_apartment_name">Apartment name</string>
+    <string name="hint_flat_number">Flat number</string>
     <string name="hint_confirm_password">Confirm password</string>
     <string name="action_register">Create Account</string>
     <string name="register_have_account">Already have an account? Login</string>
+    <string name="register_success_title">Account Created</string>
+    <string name="register_success_body">Welcome to Fixora, %1$s! Your apartment profile has been saved.</string>
     <string name="action_send_reset">Send Reset Link</string>
     <string name="forgot_title">Reset Password</string>
     <string name="forgot_message">Enter your registered email address and we will send password reset instructions.</string>
@@ -31,6 +34,8 @@
     <string name="err_name_invalid">Enter your full name (at least 2 characters).</string>
     <string name="err_email_invalid">Enter a valid email address.</string>
     <string name="err_phone_invalid">Enter a valid phone number (7–15 digits).</string>
+    <string name="err_apartment_invalid">Enter your apartment name.</string>
+    <string name="err_flat_invalid">Enter your flat number.</string>
     <string name="err_password_invalid">Password must be at least 6 characters.</string>
     <string name="err_password_mismatch">Passwords do not match.</string>
     <string name="greeting_label">Welcome back</string>
