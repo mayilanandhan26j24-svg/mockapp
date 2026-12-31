@@ -52,6 +52,21 @@
         <item name="rippleColor">@color/brand_primary_container</item>
     </style>
 
+    <style name="Fixore.Card.Elevated" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/card_bg</item>
+        <item name="cardCornerRadius">@dimen/radius_xl</item>
+        <item name="cardElevation">3dp</item>
+        <item name="rippleColor">@color/brand_primary_container</item>
+    </style>
+
+    <style name="Fixore.Card.SoftBlue" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/brand_primary_soft</item>
+        <item name="cardCornerRadius">@dimen/radius_xl</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/brand_primary_container</item>
+        <item name="strokeWidth">@dimen/card_stroke_width</item>
+    </style>
+
     <!-- Button Styles -->
     <style name="Fixore.Button.Primary" parent="Widget.Material3.Button">
         <item name="cornerRadius">@dimen/radius_pill</item>
@@ -89,8 +104,52 @@
         <item name="cornerRadius">@dimen/radius_pill</item>
         <item name="android:minHeight">@dimen/touch_target_min</item>
         <item name="android:textAllCaps">false</item>
-        <item name="strokeColor">@color/card_stroke</item>
+        <item name="android:textStyle">bold</item>
+        <item name="strokeColor">@color/brand_primary</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/brand_primary</item>
+        <item name="iconTint">@color/brand_primary</item>
+    </style>
+
+    <style name="Fixore.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/brand_primary</item>
+        <item name="iconTint">@color/brand_primary</item>
+    </style>
+
+    <style name="Fixore.Button.Danger" parent="Widget.Material3.Button">
+        <item name="cornerRadius">@dimen/radius_pill</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">@color/status_error</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="iconTint">@color/white</item>
+    </style>
+
+    <!-- Text Field Styles -->
+    <style name="Fixore.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/input_bg</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_lg</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_lg</item>
+        <item name="boxStrokeColor">@color/brand_primary</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="hintTextColor">@color/brand_primary</item>
+        <item name="startIconTint">@color/brand_primary</item>
+        <item name="endIconTint">@color/text_secondary</item>
+        <item name="errorIconTint">@color/status_error</item>
+    </style>
+
+    <style name="Fixore.TextInputEditText" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:textSize">@dimen/text_body</item>
         <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="android:paddingVertical">14dp</item>
     </style>
 
     <!-- Namespace Anchor -->

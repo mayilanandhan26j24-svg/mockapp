@@ -43,6 +43,21 @@
     <string name="nav_bookings">Bookings</string>
     <string name="nav_profile">Profile</string>
 
+    <!-- Reusable Components -->
+    <string name="action_continue">Continue</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_retry">Try Again</string>
+    <string name="hint_password">Password</string>
+    <string name="loading_default">Loading…</string>
+    <string name="empty_title_default">Nothing here yet</string>
+    <string name="empty_message_default">Items will appear here once available.</string>
+    <string name="placeholder_title">Title</string>
+    <string name="placeholder_subtitle">Subtitle</string>
+    <string name="placeholder_price">$0</string>
+    <string name="placeholder_rating">0.0</string>
+
     <!-- Preview Messages -->
     <string name="msg_search_clicked">Search coming in the next build</string>
     <string name="msg_notifications_clicked">No new notifications yet</string>

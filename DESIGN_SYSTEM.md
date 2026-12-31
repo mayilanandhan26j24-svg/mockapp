@@ -35,9 +35,22 @@ Clean, modern, professional **blue, white, and light grey** Material 3 design sy
 - **4dp spacing grid:** `space_xs` (`4dp`) → `space_3xl` (`32dp`)
 - **Rounded cards:** `radius_xl` (`20dp`), hero banner `radius_hero` (`24dp`), pill controls `radius_pill` (`999dp`)
 - **Text styles (`styles.xml`):** `Fixore.Text.Display`, `Headline`, `Title`, `Subtitle`, `Body`, `Caption`, `Badge`
-- **Button styles (`styles.xml`):** `Fixore.Button.Primary`, `Hero`, `HeroOutlined`, `Outlined`
+- **Button styles (`styles.xml`):** `Fixore.Button.Primary`, `Outlined`, `Text`, `Danger`, `Hero`, `HeroOutlined`
+- **Card styles (`styles.xml`):** `Fixore.Card`, `Fixore.Card.Elevated`, `Fixore.Card.SoftBlue`
+- **Text field styles (`styles.xml`):** `Fixore.TextInputLayout`, `Fixore.TextInputEditText`
 
-## 4. Complete Vector Icon Set (`res/drawable/`, 24dp grid)
+## 4. Reusable Components (`res/layout/` & `com.fixora.app.ui.components`)
+
+| Component | XML Layout | Java Helper |
+|---|---|---|
+| Primary / Outlined Buttons | `component_primary_button.xml`, `component_outlined_button.xml` | — |
+| Text & Password Fields | `component_text_field.xml`, `component_password_field.xml` | `TextFieldHelper` |
+| Service & Menu Row Cards | `component_service_card.xml`, `component_menu_row.xml` | — |
+| Inline & Modal Loading | `view_loading.xml`, `view_loading_dialog.xml` | `LoadingDialog` |
+| Alert & Confirm Dialogs | `dialog_fixora.xml` | `FixoraDialog` |
+| Empty State View | `view_empty_state.xml` | `EmptyStateHelper` |
+
+## 5. Complete Vector Icon Set (`res/drawable/`, 24dp grid)
 
 - **Navigation & Actions:** `ic_home`, `ic_wrench`, `ic_calendar`, `ic_person`, `ic_search`, `ic_bell`, `ic_arrow_forward`, `ic_arrow_back`, `ic_chevron_right`, `ic_add`, `ic_filter`, `ic_edit`, `ic_settings`, `ic_logout`
 - **Service Categories:** `ic_bolt`, `ic_water_drop`, `ic_ac_unit`, `ic_cleaning`, `ic_paint`, `ic_star`
