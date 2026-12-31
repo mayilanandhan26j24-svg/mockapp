@@ -108,9 +108,30 @@
 
     <!-- Bottom Nav -->
     <string name="nav_home">Home</string>
-    <string name="nav_services">Services</string>
-    <string name="nav_bookings">Bookings</string>
+    <string name="nav_complaints">Complaints</string>
+    <string name="nav_learn">Learn</string>
     <string name="nav_profile">Profile</string>
+
+    <!-- Tabs -->
+    <string name="filter_all">All</string>
+    <string name="filter_pending">Pending</string>
+    <string name="filter_in_progress">In Progress</string>
+    <string name="filter_resolved">Resolved</string>
+    <string name="filter_saved">Saved</string>
+    <string name="learn_subtitle">Apartment safety guides, checklists, and maintenance tips.</string>
+    <string name="learn_search_hint">Search guides and tips…</string>
+    <string name="empty_saved_title">No saved guides yet</string>
+    <string name="empty_saved_body">Tap the star icon on any guide to bookmark it here.</string>
+    <string name="complaints_subtitle">Track, report, and manage apartment maintenance tickets.</string>
+    <string name="profile_subtitle">Account &amp; Apartment Details</string>
+    <string name="profile_backend_label">Backend Mode</string>
+    <string name="profile_complaints_label">My Complaints</string>
+    <string name="profile_saved_label">Saved Guides</string>
+    <string name="profile_edit_title">Edit Profile</string>
+    <string name="profile_updated">Profile updated</string>
+    <string name="action_edit_profile">Edit Profile</string>
+    <string name="action_save">Save</string>
+    <string name="action_view_all">View all</string>
 
     <!-- Reusable Components -->
     <string name="action_continue">Continue</string>
