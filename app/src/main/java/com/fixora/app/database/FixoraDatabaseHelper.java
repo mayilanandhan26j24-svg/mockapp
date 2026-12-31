@@ -239,6 +239,34 @@ public class FixoraDatabaseHelper extends SQLiteOpenHelper {
         return rows > 0;
     }
 
+    public boolean updateComplaintWithCategorySync(
+            @NonNull Complaint complaint,
+            @Nullable String previousCategoryId) {
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            complaint.setUpdatedAt(System.currentTimeMillis());
+            int rows = db.update(Complaints.TABLE, toComplaintValues(complaint),
+                    Complaints.ID + "=?", new String[]{complaint.getId()});
+            if (rows <= 0) {
+                return false;
+            }
+            String newCategoryId = complaint.getCategoryId();
+            if (previousCategoryId != null && !previousCategoryId.equals(newCategoryId)) {
+                db.execSQL("UPDATE " + Categories.TABLE + " SET " + Categories.COMPLAINT_COUNT
+                        + " = MAX(0, " + Categories.COMPLAINT_COUNT + " - 1) WHERE " + Categories.ID + " = ?",
+                        new Object[]{previousCategoryId});
+                db.execSQL("UPDATE " + Categories.TABLE + " SET " + Categories.COMPLAINT_COUNT
+                        + " = " + Categories.COMPLAINT_COUNT + " + 1 WHERE " + Categories.ID + " = ?",
+                        new Object[]{newCategoryId});
+            }
+            db.setTransactionSuccessful();
+            return true;
+        } finally {
+            db.endTransaction();
+        }
+    }
+
     public boolean updateComplaintStatus(
             @NonNull String complaintId,
             @NonNull String newStatus,
@@ -259,7 +287,27 @@ public class FixoraDatabaseHelper extends SQLiteOpenHelper {
 
     public boolean deleteComplaint(@NonNull String complaintId) {
         SQLiteDatabase db = getWritableDatabase();
-        return db.delete(Complaints.TABLE, Complaints.ID + "=?", new String[]{complaintId}) > 0;
+        db.beginTransaction();
+        try {
+            String categoryId = null;
+            try (Cursor c = db.query(Complaints.TABLE, new String[]{Complaints.CATEGORY_ID},
+                    Complaints.ID + "=?", new String[]{complaintId}, null, null, null)) {
+                if (c.moveToFirst()) {
+                    categoryId = c.getString(0);
+                }
+            }
+            int rows = db.delete(Complaints.TABLE, Complaints.ID + "=?", new String[]{complaintId});
+            if (rows > 0 && categoryId != null) {
+                db.execSQL("UPDATE " + Categories.TABLE + " SET " + Categories.COMPLAINT_COUNT
+                        + " = MAX(0, " + Categories.COMPLAINT_COUNT + " - 1) WHERE " + Categories.ID + " = ?",
+                        new Object[]{categoryId});
+                db.setTransactionSuccessful();
+                return true;
+            }
+            return false;
+        } finally {
+            db.endTransaction();
+        }
     }
 
     // -------------------- LEARNING MATERIALS --------------------
