@@ -19,6 +19,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
+import com.fixora.app.ArticleDetailActivity;
 import com.fixora.app.ComplaintDetailsActivity;
 import com.fixora.app.R;
 import com.fixora.app.database.ComplaintAccessPolicy;
@@ -132,13 +133,9 @@ final class DashboardUiHelper {
         });
 
         card.setOnClickListener(v -> {
-            dbHelper.incrementMaterialViewCount(material.getId());
-            FixoraDialog.showInfo(
-                    activity,
-                    material.getTitle(),
-                    material.getContent(),
-                    activity.getString(R.string.action_ok),
-                    null);
+            Intent intent = new Intent(activity, ArticleDetailActivity.class);
+            intent.putExtra(ArticleDetailActivity.EXTRA_MATERIAL_ID, material.getId());
+            activity.startActivity(intent);
         });
         return card;
     }

@@ -338,6 +338,53 @@ public final class SampleDataSeeder {
         m8.setCreatedAt(now - TimeUnit.DAYS.toMillis(2));
         list.add(m8);
 
+        LearningMaterial m9 = new LearningMaterial(
+                "mat_filing_guide",
+                "How to Write an Effective Apartment Complaint",
+                "Clear titles, exact locations, and photos help maintenance teams fix issues twice as fast.",
+                "1. State the exact problem in the title (avoid vague labels like \"Help\").\n"
+                        + "2. Include block, flat number, and room or floor.\n"
+                        + "3. Mention when the issue started and how often it happens.\n"
+                        + "4. Attach one bright, clear photo when safe.\n\n"
+                        + "Example:\n"
+                        + "Weak: \"Water problem in kitchen.\"\n"
+                        + "Strong: \"Block A Flat 204 — Steady drip from cold-water angle valve under kitchen sink since 8 AM. Shut-off valve temporarily closed.\"",
+                "cat_common", "Complaints", LearningMaterial.TYPE_GUIDE, 4);
+        m9.setFeatured(true);
+        m9.setViewCount(112);
+        m9.setCreatedAt(now - TimeUnit.DAYS.toMillis(1));
+        list.add(m9);
+
+        LearningMaterial m10 = new LearningMaterial(
+                "mat_resident_rights",
+                "Understanding Your Resident Rights",
+                "Know your rights regarding timely repairs, safe common areas, and fair escalation.",
+                "1. Right to Timely Maintenance: Essential services like water, power, lifts, and fire safety must be addressed promptly.\n"
+                        + "2. Right to Written Updates: Every submitted complaint should show a clear status (Pending, In Progress, Resolved, or Rejected with reason).\n"
+                        + "3. Right to Safe Common Spaces: Stairwells, corridors, lobbies, and parking must stay well-lit and hazard-free.\n"
+                        + "4. Right to Escalate: Unresolved urgent issues may be escalated to the Resident Welfare Association committee.\n\n"
+                        + "Example:\n"
+                        + "If a lobby water leak remains Pending for more than 48 hours after logging in Fixora, cite the complaint date, attached photo, and status history when requesting committee escalation.",
+                "cat_security", "Resident Rights", LearningMaterial.TYPE_ARTICLE, 5);
+        m10.setFeatured(true);
+        m10.setViewCount(140);
+        m10.setCreatedAt(now - TimeUnit.HOURS.toMillis(12));
+        list.add(m10);
+
+        LearningMaterial m11 = new LearningMaterial(
+                "mat_billing_rights",
+                "Transparent Maintenance & Repair Responsibilities",
+                "Understand what is typically covered by the society versus individual flat owners.",
+                "1. Society Common Responsibilities: Lifts, exterior wall seepage, main corridor lighting, overhead tanks, and main gate automation.\n"
+                        + "2. Resident Inside-Flat Items: Interior taps, light fixtures, private AC units, and cabinet hardware.\n"
+                        + "3. Always request an itemized written note before approving paid replacements.\n\n"
+                        + "Example:\n"
+                        + "A leaking vertical riser pipe inside the building shaft is a shared society repair, whereas a worn kitchen mixer washer inside Flat 204 is typically maintained by the resident.",
+                "cat_common", "Resident Rights", LearningMaterial.TYPE_FAQ, 4);
+        m11.setViewCount(67);
+        m11.setCreatedAt(now - TimeUnit.HOURS.toMillis(6));
+        list.add(m11);
+
         return list;
     }
 

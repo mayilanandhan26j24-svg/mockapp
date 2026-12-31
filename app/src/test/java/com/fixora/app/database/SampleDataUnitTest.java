@@ -26,7 +26,7 @@ public class SampleDataUnitTest {
         assertEquals(8, categories.size());
         assertEquals(4, users.size());
         assertEquals(8, complaints.size());
-        assertEquals(8, materials.size());
+        assertEquals(11, materials.size());
 
         boolean hasResolved = false;
         boolean hasInProgress = false;
