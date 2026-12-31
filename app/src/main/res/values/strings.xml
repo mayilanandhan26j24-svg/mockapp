@@ -11,6 +11,28 @@
     <string name="login_demo_hint">Demo resident: arjun@fixora.app / Fixora123</string>
     <string name="login_admin_hint">Demo admin: admin@fixora.app / Admin123</string>
     <string name="login_use_demo">Fill Demo Resident</string>
+    <string name="login_forgot_password">Forgot Password?</string>
+    <string name="login_no_account">New to Fixora? Create Account</string>
+
+    <!-- Registration -->
+    <string name="register_title">Create Account</string>
+    <string name="register_subtitle">Join Fixora to report issues and stay updated on apartment care.</string>
+    <string name="hint_full_name">Full name</string>
+    <string name="hint_phone_optional">Phone number (optional)</string>
+    <string name="hint_apartment_optional">Flat / Block (optional)</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="action_register">Create Account</string>
+    <string name="register_have_account">Already have an account? Login</string>
+    <string name="action_send_reset">Send Reset Link</string>
+    <string name="forgot_title">Reset Password</string>
+    <string name="forgot_message">Enter your registered email address and we will send password reset instructions.</string>
+    <string name="forgot_success_title">Reset Link Sent</string>
+    <string name="forgot_success_body">If an account exists for %1$s, reset instructions have been prepared. (Demo mode verifies registered local emails.)</string>
+    <string name="err_name_invalid">Enter your full name (at least 2 characters).</string>
+    <string name="err_email_invalid">Enter a valid email address.</string>
+    <string name="err_phone_invalid">Enter a valid phone number (7–15 digits).</string>
+    <string name="err_password_invalid">Password must be at least 6 characters.</string>
+    <string name="err_password_mismatch">Passwords do not match.</string>
     <string name="greeting_label">Welcome back</string>
     <string name="location_label">Your Home · Verified Local Pros</string>
     <string name="search_hint">Search plumbing, electrical, AC…</string>
