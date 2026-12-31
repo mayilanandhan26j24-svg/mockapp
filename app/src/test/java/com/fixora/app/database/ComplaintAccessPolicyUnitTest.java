@@ -67,6 +67,14 @@ public class ComplaintAccessPolicyUnitTest {
     }
 
     @Test
+    public void requireCanChangeStatus_allowsOnlyAdmin() {
+        assertFalse(ComplaintAccessPolicy.canChangeStatus(owner));
+        assertFalse(ComplaintAccessPolicy.canChangeStatus(otherUser));
+        assertTrue(ComplaintAccessPolicy.canChangeStatus(admin));
+        ComplaintAccessPolicy.requireCanChangeStatus(admin);
+    }
+
+    @Test
     public void operationResult_wrapsSuccessAndFailure() {
         ComplaintOperationResult<String> ok = ComplaintOperationResult.success("cmp_1");
         assertTrue(ok.isSuccess());

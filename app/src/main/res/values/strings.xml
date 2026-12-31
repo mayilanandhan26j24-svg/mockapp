@@ -205,6 +205,23 @@
     <string name="tracker_update_status_title">Update Status</string>
     <string name="tracker_rejected_banner">Rejected — review note for details</string>
 
+    <!-- Admin Dashboard -->
+    <string name="admin_title">Admin Dashboard</string>
+    <string name="admin_subtitle">Manage all apartment complaints, assignments, and responses.</string>
+    <string name="admin_open_dashboard">Open Admin Dashboard</string>
+    <string name="admin_access_denied_title">Admin Access Required</string>
+    <string name="admin_access_denied_body">Only society administrator accounts can access the Admin Dashboard.</string>
+    <string name="admin_manage_title">Manage Complaint</string>
+    <string name="admin_label_assign">Assign To</string>
+    <string name="admin_unassigned">Unassigned</string>
+    <string name="admin_label_status">Update Status</string>
+    <string name="admin_label_response">Admin Response / Note</string>
+    <string name="admin_save_changes">Save Changes</string>
+    <string name="admin_view_details">View Full Details</string>
+    <string name="admin_update_success">Complaint updated successfully</string>
+    <string name="admin_assigned_prefix">Assigned: %1$s</string>
+    <string name="admin_resident_prefix">By: %1$s</string>
+
     <!-- Preview Messages -->
     <string name="msg_search_clicked">Search coming in the next build</string>
     <string name="msg_notifications_clicked">No new notifications yet</string>

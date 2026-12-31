@@ -228,6 +228,32 @@ public class ComplaintRepository {
     }
 
     @NonNull
+    public ComplaintOperationResult<Complaint> assignAndRespond(
+            @Nullable User actor,
+            @Nullable String complaintId,
+            @Nullable String assignedToId,
+            @Nullable String assignedToName,
+            @NonNull String newStatus,
+            @Nullable String responseNote) {
+        try {
+            ComplaintAccessPolicy.requireCanChangeStatus(actor);
+        } catch (ComplaintAccessException e) {
+            return ComplaintOperationResult.failure(e.getMessage());
+        }
+        Complaint existing = complaintId != null ? dbHelper.getComplaintById(complaintId) : null;
+        if (existing == null) {
+            return ComplaintOperationResult.failure("Complaint not found.");
+        }
+        existing.setAssignedToId(assignedToId != null ? assignedToId : "");
+        existing.setAssignedToName(assignedToName != null ? assignedToName : "");
+        existing.updateStatus(newStatus, responseNote);
+        boolean ok = dbHelper.updateComplaint(existing);
+        return ok
+                ? ComplaintOperationResult.success(existing)
+                : ComplaintOperationResult.failure("Could not update complaint.");
+    }
+
+    @NonNull
     public ComplaintOperationResult<Complaint> cancelComplaint(
             @Nullable User actor,
             @Nullable String complaintId) {

@@ -1,6 +1,7 @@
 package com.fixora.app.ui.fragments;
 
 import android.app.Dialog;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
@@ -14,6 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.fixora.app.AdminDashboardActivity;
 import com.fixora.app.MainActivity;
 import com.fixora.app.R;
 import com.fixora.app.data.BackendServiceFactory;
@@ -46,6 +48,8 @@ public class ProfileFragment extends Fragment {
         complaintRepository = new ComplaintRepository(dbHelper);
         sessionManager = new SessionManager(requireContext());
 
+        view.findViewById(R.id.btnOpenAdminDashboard).setOnClickListener(
+                v -> startActivity(new Intent(requireContext(), AdminDashboardActivity.class)));
         view.findViewById(R.id.btnEditProfile).setOnClickListener(v -> showEditProfileDialog(view));
         view.findViewById(R.id.btnProfileSignOut).setOnClickListener(v -> {
             if (getActivity() instanceof MainActivity) {
@@ -88,6 +92,7 @@ public class ProfileFragment extends Fragment {
             tvAddress.setText("—");
             tvComplaintsCount.setText("0");
             tvSavedCount.setText("0");
+            root.findViewById(R.id.btnOpenAdminDashboard).setVisibility(View.GONE);
             return;
         }
 
@@ -102,6 +107,9 @@ public class ProfileFragment extends Fragment {
         int savedCount = dbHelper.getSavedMaterialsByUser(user.getId()).size();
         tvComplaintsCount.setText(String.valueOf(complaintsCount));
         tvSavedCount.setText(String.valueOf(savedCount));
+
+        root.findViewById(R.id.btnOpenAdminDashboard)
+                .setVisibility(user.isAdmin() ? View.VISIBLE : View.GONE);
     }
 
     private void showEditProfileDialog(@NonNull View root) {

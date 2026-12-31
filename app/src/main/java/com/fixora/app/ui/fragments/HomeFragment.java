@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.fixora.app.AdminDashboardActivity;
 import com.fixora.app.MainActivity;
 import com.fixora.app.R;
 import com.fixora.app.data.BackendServiceFactory;
@@ -63,6 +64,8 @@ public class HomeFragment extends Fragment {
         view.findViewById(R.id.btnQuickComplaint).setOnClickListener(v -> openQuickComplaint(view));
         view.findViewById(R.id.btnOpenLearn).setOnClickListener(v -> switchTab(R.id.nav_learn));
         view.findViewById(R.id.tvViewAllComplaints).setOnClickListener(v -> switchTab(R.id.nav_complaints));
+        view.findViewById(R.id.cardHomeAdmin).setOnClickListener(
+                v -> startActivity(new Intent(requireContext(), AdminDashboardActivity.class)));
         view.findViewById(R.id.tvViewAllGuides).setOnClickListener(v -> switchTab(R.id.nav_learn));
 
         refresh(view);
@@ -79,6 +82,8 @@ public class HomeFragment extends Fragment {
     private void refresh(@NonNull View root) {
         User currentUser = BackendServiceFactory.getAuthService(requireContext()).getCurrentUser();
         bindHeader(root, currentUser);
+        root.findViewById(R.id.cardHomeAdmin).setVisibility(
+                currentUser != null && currentUser.isAdmin() ? View.VISIBLE : View.GONE);
 
         List<Complaint> complaints = currentUser != null
                 ? complaintRepository.getComplaintsForUser(currentUser)
