@@ -118,6 +118,17 @@
     <string name="filter_in_progress">In Progress</string>
     <string name="filter_resolved">Resolved</string>
     <string name="filter_saved">Saved</string>
+    <string name="filter_all_categories">All Categories</string>
+    <string name="filter_any_date">Any Date</string>
+    <string name="filter_today">Today</string>
+    <string name="filter_last_7_days">Last 7 Days</string>
+    <string name="filter_last_30_days">Last 30 Days</string>
+    <string name="filter_pick_date">Pick Date…</string>
+    <string name="filter_clear">Clear Filters</string>
+    <string name="complaints_count_format">%1$d complaints</string>
+    <string name="complaints_count_one">1 complaint</string>
+    <string name="empty_filtered_title">No matching complaints</string>
+    <string name="empty_filtered_body">Try changing or clearing your category, date, or status filters.</string>
     <string name="learn_subtitle">Apartment safety guides, checklists, and maintenance tips.</string>
     <string name="learn_search_hint">Search guides and tips…</string>
     <string name="empty_saved_title">No saved guides yet</string>
